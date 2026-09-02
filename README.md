@@ -34,12 +34,16 @@ iros/
 └── README.md
 >>>>>>> e111063cd64b345cc9c6b47b36807dede1efcd9e
 
-## Citing
-If you find this code useful in your research, please consider citing our paper: PolygMap: A Perceptive Locomotion Framework for Humanoid Robot Stair Climbing
+````
+## 🔗 Citing
+If you find this code useful in your research, please consider citing our paper:
 
-@article{li2025polygmap,
-  title={PolygMap: A Perceptive Locomotion Framework for Humanoid Robot Stair Climbing},
-  author={Li, Bingquan and Wang, Ning and Zhang, Tianwei and He, Zhicheng and Wu, Yucong},
-  journal={arXiv preprint arXiv:2510.12346},
-  year={2025}
+Human-Robot Cooperative Heavy Payload Manipulation based on Whole-Body Model Predictive Control
+```text
+@INPROCEEDINGS{hrc,
+  author={Wang, Ning and Liu, Shuo and Lam, Tin Lun and Zhang, Tianwei},
+  booktitle={2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 
+  title={Human-Robot Cooperative Heavy Payload Manipulation based on Whole-Body Model Predictive Control}, 
+  year={2025},
+  pages={15037-15043}
 }
