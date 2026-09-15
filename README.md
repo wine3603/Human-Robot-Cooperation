@@ -1,4 +1,4 @@
-# Human-Robot Cooperative Heavy Payload Manipulation
+# Human-Robot Cooperative Heavy Payload Transportation
 
 
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
