@@ -40,10 +40,11 @@ If you find this code useful in your research, please consider citing our paper:
 
 Human-Robot Cooperative Heavy Payload Manipulation based on Whole-Body Model Predictive Control
 ```text
-@INPROCEEDINGS{hrc,
-  author={Wang, Ning and Liu, Shuo and Lam, Tin Lun and Zhang, Tianwei},
-  booktitle={2025 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)}, 
-  title={Human-Robot Cooperative Heavy Payload Manipulation based on Whole-Body Model Predictive Control}, 
-  year={2025},
-  pages={15037-15043}
-}
+@ARTICLE{hrc-tase,
+  author={Wang, Ning and Zhang, Tianwei},
+  journal={IEEE Transactions on Automation Science and Engineering}, 
+  title={Human–Robot Cooperative Heavy Payload Transportation Based on Whole-Body Model Predictive Control}, 
+  year={2026},
+  volume={23},
+  number={},
+  pages={17200-17213}}
