@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Human–Robot Cooperative Heavy Payload Transportation Based on Whole-Body Model Predictive Control | IEEE T-ASE 2026</title>
+  <meta name="description" content="Ning Wang and Tianwei Zhang show how a mobile robot follows a human partner carrying a shared load. Explore the controller, MuJoCo simulations, and real-world experiments.">
+  <meta name="theme-color" content="#101317">
+  <link rel="icon" href="mark.svg">
+  <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.55v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.3-.51-1.47.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.42.35.78 1.05.78 2.13v3.16c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4q0-2 1.9-1l13 8q1.6 1 0 2l-13 8Q6 22 6 20Z"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M4 15v5h5M15 20h5v-5"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="14" rx="2"/><path d="M15 5V4q0-2-2-2H5Q3 2 3 4v10q0 2 2 2"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+</svg>
+<header>
+  <a class="brand" href="#overview" aria-label="HRC home"><img src="mark.svg" width="40" height="36" alt="">HRC</a>
+  <button id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
+  <nav id="navigation">
+    <a href="#overview" aria-current="location">Overview</a>
+    <a href="#abstract">Abstract</a>
+    <a href="#method">Method</a>
+    <a href="#experiments">Experiments</a>
+    <a href="#bibtex">BibTeX</a>
+  </nav>
+</header>
+<main>
+<section id="overview" class="hero">
+  <div class="backdrop" aria-hidden="true">
+    <video class="scene active" muted playsinline preload="auto" poster="scene1.jpg" src="scene1.mp4"></video>
+    <video class="scene" muted playsinline preload="none" poster="scene2.jpg" src="scene2.mp4"></video>
+    <video class="scene" muted playsinline preload="none" poster="scene3.jpg" src="scene3.mp4"></video>
+  </div>
+  <div class="intro">
+    <div class="venue">IEEE T-ASE 2026</div>
+    <h1>Human–Robot Cooperative <br>Heavy Payload Transportation
+      <span>Based on Whole-Body Model Predictive Control</span>
+    </h1>
+    <div class="actions">
+      <a href="https://ieeexplore.ieee.org/abstract/document/11698792" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#paper"/></svg>Paper</a>
+      <a href="https://github.com/wine3603/Human-Robot-Cooperation" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>Code</a>
+      <button data-movie="hrc" data-title="Full video · IROS 2025"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Video</button>
+    </div>
+  </div>
+  <div class="reel">
+    <button class="circle" id="motion" aria-label="Play background video"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+    <div class="bars" role="group" aria-label="Background scenes">
+      <button aria-label="Scene 1 · Cooperative transport"><span></span></button>
+      <button aria-label="Scene 2 · Changing direction"><span></span></button>
+      <button aria-label="Scene 3 · Returning with the payload"><span></span></button>
+    </div>
+  </div>
+  <a href="#abstract" class="down" aria-label="Scroll to abstract"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a>
+  <button class="circle" id="enlarge" aria-label="View current scene" data-movie="scene1" data-title="Cooperative transport"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+</section>
+<section id="abstract" class="paper section">
+  <h2>Abstract</h2>
+  <div class="authors"><a href="https://orcid.org/0009-0006-5195-5642" target="_blank" rel="noopener">Ning Wang</a><a href="https://orcid.org/0000-0002-1462-5402" target="_blank" rel="noopener">Tianwei Zhang</a></div>
+  <p class="affiliation">Shenzhen Institute of Artificial Intelligence and Robotics for Society (AIRS)</p>
+  <div class="prose">
+    <p>When two people carry a table, a small push at one end tells the other person when to turn. Can a mobile robot follow the same cue? We use the motion of the shared load and the forces at the robot’s wrists to estimate where its grippers should move next.</p>
+    <p>A model predictive controller coordinates the arms and mobile base. Impedance control lets the arms yield to the human partner, while load compensation helps support the object. We study the stability of the resulting system and evaluate it in simulation and in physical transport trials.</p>
+  </div>
+  <a class="doi" href="https://ieeexplore.ieee.org/abstract/document/11698792" target="_blank" rel="noopener">IEEE Transactions on Automation Science and Engineering <span>↗</span></a>
+</section>
+<section id="method" class="section tint">
+  <div class="wrap">
+    <h2>Method</h2>
+    <p class="lede">The robot reads the human partner’s intent through the object they carry together.</p>
+    <figure class="figure">
+      <a href="framework.png" target="_blank" rel="noopener" aria-label="Open full-resolution controller diagram">
+        <img loading="lazy" src="framework.png" width="2295" height="1690" alt="Force and motion measurements feed a collaborative controller. It predicts where the arms and base should move, and the whole-body controller sends commands back to the robot.">
+        <span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+      </a>
+      <figcaption><strong>Fig. 2 · Control framework.</strong> In the IROS setup, the blue block estimates the next grasp poses. The green block turns these targets into arm and wheel commands. <a href="https://doi.org/10.1109/IROS60139.2025.11245842" target="_blank" rel="noopener">Wang et al., IROS 2025 ↗</a></figcaption>
+    </figure>
+    <div class="steps">
+      <article><img src="sense.svg" alt="A gripper senses force at the edge of a shared load."><h3>Sense the load</h3><p>Wrist sensors measure contact forces. In the conference experiment, motion capture tracks the table’s position and orientation.</p></article>
+      <article><img src="predict.svg" alt="A dotted arc projects the motion of the load forward."><h3>Predict the motion</h3><p>A model of the object’s center of mass combines its motion with the measured forces to predict a target position and orientation for the grippers.</p></article>
+      <article><img src="control.svg" alt="Motion arrows at the base and arm of a mobile manipulator."><h3>Coordinate the robot</h3><p>Kinematic model predictive control (MPC) plans arm and base velocities together. The controller then tracks these commands while compensating for the load.</p></article>
+    </div>
+  </div>
+</section>
+<section id="experiments" class="wrap section">
+  <h2>Experiments</h2>
+  <p class="lede">Selected footage from the <a href="https://doi.org/10.1109/IROS60139.2025.11245842" target="_blank" rel="noopener">IROS 2025 study</a>. Open any clip for a closer look.</p>
+  <div class="group">
+    <h3>Cooperative transport in the lab</h3>
+    <div class="grid">
+      <figure>
+          <div class="shot">
+            <video muted playsinline loop preload="none" poster="carry.jpg" src="carry.mp4" aria-label="The human changes direction. The base turns as both arms hold the opposite end of the table."></video>
+            <button class="expand" aria-label="Enlarge Turning together" data-movie="carry" data-title="Turning together"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            <button class="toggle" aria-label="Play Turning together"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <figcaption><h4>Turning together</h4>The human changes direction. The base turns as both arms hold the opposite end of the table.</figcaption>
+        </figure>
+      <figure>
+          <div class="shot">
+            <video muted playsinline loop preload="none" poster="attitude.jpg" src="attitude.mp4" aria-label="The inset shows pitch and roll as the partners carry the table across the lab."></video>
+            <button class="expand" aria-label="Enlarge Payload orientation" data-movie="attitude" data-title="Payload orientation"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            <button class="toggle" aria-label="Play Payload orientation"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <figcaption><h4>Payload orientation</h4>The inset shows pitch and roll as the partners carry the table across the lab.</figcaption>
+        </figure>
+      <figure>
+          <div class="shot">
+            <video muted playsinline loop preload="none" poster="tracking.jpg" src="tracking.mp4" aria-label="The plot compares the measured path in blue with the prediction in dashed red."></video>
+            <button class="expand" aria-label="Enlarge Trajectory tracking" data-movie="tracking" data-title="Trajectory tracking"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            <button class="toggle" aria-label="Play Trajectory tracking"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <figcaption><h4>Trajectory tracking</h4>The plot compares the measured path in blue with the prediction in dashed red.</figcaption>
+        </figure>
+    </div>
+  </div>
+  <div class="group">
+    <h3>Moving around obstacles</h3>
+    <div class="grid">
+      <figure>
+          <div class="shot">
+            <video muted playsinline loop preload="none" poster="route.jpg" src="route.mp4" aria-label="The human guides the table into a path marked by stacks of boxes."></video>
+            <button class="expand" aria-label="Enlarge Entering the course" data-movie="route" data-title="Entering the course"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            <button class="toggle" aria-label="Play Entering the course"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <figcaption><h4>Entering the course</h4>The human guides the table into a path marked by stacks of boxes.</figcaption>
+        </figure>
+      <figure>
+          <div class="shot">
+            <video muted playsinline loop preload="none" poster="clearance.jpg" src="clearance.mp4" aria-label="A second camera shows how much space the base and table have as they turn."></video>
+            <button class="expand" aria-label="Enlarge Passing the boxes" data-movie="clearance" data-title="Passing the boxes"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            <button class="toggle" aria-label="Play Passing the boxes"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <figcaption><h4>Passing the boxes</h4>A second camera shows how much space the base and table have as they turn.</figcaption>
+        </figure>
+      <figure>
+          <div class="shot">
+            <video muted playsinline loop preload="none" poster="return.jpg" src="return.mp4" aria-label="The inset maps the path around both obstacles before the partners return to the starting area."></video>
+            <button class="expand" aria-label="Enlarge Completing the route" data-movie="return" data-title="Completing the route"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            <button class="toggle" aria-label="Play Completing the route"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <figcaption><h4>Completing the route</h4>The inset maps the path around both obstacles before the partners return to the starting area.</figcaption>
+        </figure>
+    </div>
+  </div>
+  <div class="group">
+    <h3>MuJoCo simulation</h3>
+    <div class="grid two">
+      <figure>
+          <div class="shot">
+            <video muted playsinline loop preload="none" poster="rotation.jpg" src="rotation.mp4" aria-label="As the table rotates, the simulated base moves with the arms to maintain the grasp."></video>
+            <button class="expand" aria-label="Enlarge Coordinated rotation" data-movie="rotation" data-title="Coordinated rotation"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            <button class="toggle" aria-label="Play Coordinated rotation"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <figcaption><h4>Coordinated rotation</h4>As the table rotates, the simulated base moves with the arms to maintain the grasp.</figcaption>
+        </figure>
+      <figure>
+          <div class="shot">
+            <video muted playsinline loop preload="none" poster="prediction.jpg" src="prediction.mp4" aria-label="The inset compares the predicted trajectory with the path recorded in simulation."></video>
+            <button class="expand" aria-label="Enlarge Predicted and simulated paths" data-movie="prediction" data-title="Predicted and simulated paths"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            <button class="toggle" aria-label="Play Predicted and simulated paths"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+          <figcaption><h4>Predicted and simulated paths</h4>The inset compares the predicted trajectory with the path recorded in simulation.</figcaption>
+        </figure>
+    </div>
+  </div>
+  <div class="group">
+    <h3>Tracking a 10 kg table</h3>
+    <p class="lede">In a separate trial reported at IROS 2025, a person and a dual-arm robot shared a 10 kg table. Each arm had a peak payload capacity of 3 kg.</p>
+    <figure class="figure">
+      <a href="experiment.png" target="_blank" rel="noopener" aria-label="Open the experiment plots at full resolution">
+        <img loading="lazy" src="experiment.png" width="2250" height="1670" alt="Eight frames of the table transport trial above force, torque, position, yaw and three-dimensional trajectory plots.">
+        <span><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></span>
+      </a>
+      <figcaption><strong>Fig. 4 · Grasp and transport.</strong> The first two seconds show the grasp. As transport begins, the force signals change and the target positions move from about −0.5 m to 0.7 m along the y-axis. The right-hand plot compares the measured path (blue) with the prediction (orange). <a href="https://doi.org/10.1109/IROS60139.2025.11245842" target="_blank" rel="noopener">Wang et al., IROS 2025 ↗</a></figcaption>
+    </figure>
+  </div>
+  <div class="film">
+    <button data-movie="hrc" data-title="Full video · IROS 2025"><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Watch full video <span>05:06</span></button>
+    <p>Original footage from IROS 2025<br>Ning Wang, Shuo Liu, Tianwei Zhang and Tin Lun Lam</p>
+  </div>
+</section>
+<section id="bibtex" class="section tint">
+  <div class="citation">
+    <h2>BibTeX</h2>
+    <div class="codebox">
+      <button id="copyBtn" aria-live="polite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copy</span></button>
+      <pre><code>@article{wang2026transportation,
+  author  = {Wang, Ning and Zhang, Tianwei},
+  title   = {Human--Robot Cooperative Heavy Payload Transportation
+             Based on Whole-Body Model Predictive Control},
+  journal = {IEEE Transactions on Automation Science and Engineering},
+  year    = {2026},
+  volume  = {23},
+  pages   = {17200--17213},
+  doi     = {10.1109/TASE.2026.3735013}
+}</code></pre>
+    </div>
+  </div>
+</section>
+</main>
+<footer><a href="#overview" class="brand"><img src="mark.svg" alt="" width="36" height="32">HRC</a>
+<a href="https://doi.org/10.1109/TASE.2026.3735013">10.1109/TASE.2026.3735013</a>
+<a href="#overview" class="up" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></a></footer>
+<dialog aria-labelledby="movieTitle">
+  <div class="dialogbar"><h3 id="movieTitle"></h3><button aria-label="Close video"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <video id="player" controls playsinline preload="none"></video>
+  <div class="chapters">
+    <button data-time="0">00:00 &nbsp; Opening</button><button data-time="6">00:06 &nbsp; Simulation</button><button data-time="113">01:53 &nbsp; Lab trial</button><button data-time="202">03:22 &nbsp; Obstacles</button>
+  </div>
+</dialog>
+</body>
+</html>
